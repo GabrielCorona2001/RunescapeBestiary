@@ -1,37 +1,48 @@
 import Image from "next/image";
-import Link from 'next/link';
+import Link from "next/link";
+import { fetchMonster } from "@/lib/api";
+
+interface MonsterCardProps {
+    id: number;
+}
+
+interface Monster {
+    id: number;
+    name: string;
+    description: string;
+    members: boolean;
+    level: number;
+}
+
+export default async function MonsterCard({ id }: MonsterCardProps) {
+
+    let monster: Monster | null = null;
+    try {
+        monster = await fetchMonster(id);
+    } catch (error) {
+        console.warn(`Failed to fetch monster with id ${id}:`, error); 
+    }
+    const imageUrl = "https://placehold.co/40x40?text=Icon+1";
 
 
-
-export default function MonsterCard() {
-
-
-    const imageUrl ="https://placehold.co/40x40"
-
+    if (!monster) {
+        return null;
+    }
     return (
-
-        <Link href="/monster/1">
+        <Link href={`/monster/${id}`}>
             <div>
                 <Image
-
                     src={imageUrl}
-                    alt="Monster Placeholder"
+                    alt={monster.name || "Monster Placeholder"}
                     width={200}
                     height={200}
                     unoptimized
-
                 />
-
-
-                <p>Name</p>
-                <p>Description</p>
-                <p>Members</p>
-                <p>Level</p>
-
+                <p>{monster.name}</p>
+                <p>{monster.description}</p>
+                <p>{monster.members ? "Members" : "Free"}</p>
+                <p>{monster.level}</p>
             </div>
-
         </Link>
-    )
-
-
+    );
 }
