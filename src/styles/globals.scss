@@ -1,0 +1,11 @@
+@import "./variables.scss";
+
+
+body {
+  background-color: $primary-color;
+  * {
+    font-family: 'Geist Sans', sans-serif;
+    margin: 0;
+    padding: 0;
+  };
+}
