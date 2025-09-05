@@ -6,16 +6,20 @@ import Link from 'next/link';
 export default function MonsterCard() {
 
 
+    const imageUrl ="https://placehold.co/40x40"
+
     return (
 
         <Link href="/monster/1">
             <div>
                 <Image
 
-                    src="/monster-placeholder.png"
+                    src={imageUrl}
                     alt="Monster Placeholder"
                     width={200}
                     height={200}
+                    unoptimized
+
                 />
 
 
