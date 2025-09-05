@@ -6,3 +6,9 @@
     background-color: $primary-color;
     padding: 2rem 1rem;
 }
+
+.monsterListGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
